@@ -677,6 +677,119 @@
       color: rgba(255,255,255,0.2);
     }
 
+    /* ── Screenshots carousel ────────────────────── */
+    .screenshots-section {
+      padding: 72px 0 60px;
+      background: linear-gradient(160deg, var(--navy) 0%, #073028 100%);
+      overflow: hidden;
+    }
+
+    .screenshots-header {
+      padding: 0 24px;
+      max-width: 1000px;
+      margin: 0 auto 40px;
+    }
+
+    .screenshots-header .section-tag { color: var(--teal-light); }
+
+    .screenshots-header .section-title { color: #fff; }
+
+    .screenshots-header .section-sub {
+      color: rgba(255,255,255,0.52);
+      margin-bottom: 0;
+    }
+
+    .ss-track-wrap {
+      position: relative;
+    }
+
+    .ss-track-wrap::before,
+    .ss-track-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 20px;
+      width: 60px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .ss-track-wrap::before {
+      left: 0;
+      background: linear-gradient(to right, #08192C, transparent);
+    }
+
+    .ss-track-wrap::after {
+      right: 0;
+      background: linear-gradient(to left, #073028, transparent);
+    }
+
+    .ss-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 8px 48px 28px;
+      cursor: grab;
+    }
+
+    .ss-track:active { cursor: grabbing; }
+    .ss-track::-webkit-scrollbar { display: none; }
+
+    .ss-card {
+      flex-shrink: 0;
+      width: 200px;
+      scroll-snap-align: start;
+      text-align: center;
+    }
+
+    .ss-card img {
+      width: 100%;
+      border-radius: 22px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.55);
+      display: block;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .ss-card:hover img {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.65);
+    }
+
+    .ss-caption {
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.45;
+    }
+
+    .ss-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    .ss-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+    }
+
+    .ss-btn:hover { background: rgba(255,255,255,0.16); }
+
     /* ── Responsive ──────────────────────────────── */
     @media (max-width: 640px) {
       .nav-links { display: none; }
@@ -684,6 +797,10 @@
       .step:not(:last-child)::after { display: none; }
       .pricing-grid { grid-template-columns: 1fr; }
       .feature-grid { grid-template-columns: 1fr; }
+      .ss-card { width: 160px; }
+      .ss-track { padding: 8px 24px 24px; }
+      .ss-track-wrap::before,
+      .ss-track-wrap::after { display: none; }
     }
   </style>
 </head>
@@ -697,6 +814,7 @@
       Stoqly
     </a>
     <ul class="nav-links">
+      <li><a href="#screenshots">Screenshots</a></li>
       <li><a href="#features">Features</a></li>
       <li><a href="#how-it-works">How it works</a></li>
       <li><a href="#pricing">Pricing</a></li>
@@ -728,6 +846,55 @@
       <span class="hero-pill">📊 Analytics</span>
       <span class="hero-pill">🔔 Low-Stock Alerts</span>
     </div>
+  </div>
+</section>
+
+<!-- ── Screenshots ───────────────────────────────── -->
+<section class="screenshots-section" id="screenshots">
+  <div class="screenshots-header">
+    <div class="section-tag">App Screenshots</div>
+    <h2 class="section-title">See Stoqly in action</h2>
+    <p class="section-sub">From dashboard to AI invoice import — everything your business needs, beautifully designed for iPhone.</p>
+  </div>
+  <div class="ss-track-wrap">
+    <div class="ss-track" id="ssTrack">
+      <div class="ss-card">
+        <img src="screenshots/01_Dashboard.png" alt="Stoqly Dashboard — revenue, profit and stock health at a glance" loading="lazy" />
+        <div class="ss-caption">Your business,<br>at a glance.</div>
+      </div>
+      <div class="ss-card">
+        <img src="screenshots/02_Storage.png" alt="Stoqly Storage Areas — every item, every location" loading="lazy" />
+        <div class="ss-caption">Every item,<br>every location.</div>
+      </div>
+      <div class="ss-card">
+        <img src="screenshots/03_InvoiceImport.png" alt="Stoqly Invoice Import — snap an invoice, stock updates itself" loading="lazy" />
+        <div class="ss-caption">Snap an invoice.<br>Stock updates itself.</div>
+      </div>
+      <div class="ss-card">
+        <img src="screenshots/04_ReviewInvoice.png" alt="Stoqly AI Invoice Review — AI reads it, you just confirm" loading="lazy" />
+        <div class="ss-caption">AI reads it.<br>You just confirm.</div>
+      </div>
+      <div class="ss-card">
+        <img src="screenshots/05_QuickCount.png" alt="Stoqly Quick Count — count inventory in seconds" loading="lazy" />
+        <div class="ss-caption">Count in seconds,<br>not hours.</div>
+      </div>
+      <div class="ss-card">
+        <img src="screenshots/06_SheetCount.png" alt="Stoqly Sheet Count — count inventory with AI" loading="lazy" />
+        <div class="ss-caption">Count inventory<br>with AI.</div>
+      </div>
+      <div class="ss-card">
+        <img src="screenshots/07_Reports.png" alt="Stoqly Reports — know your profits, always" loading="lazy" />
+        <div class="ss-caption">Know your<br>profits. Always.</div>
+      </div>
+      <div class="ss-card">
+        <img src="screenshots/08_SmartSales.png" alt="Stoqly Smart Sales — record every sale effortlessly" loading="lazy" />
+        <div class="ss-caption">Record every sale,<br>effortlessly.</div>
+      </div>
+    </div>
+  </div>
+  <div class="ss-nav">
+    <button class="ss-btn" id="ssPrev" aria-label="Scroll left">&#8592;</button>
+    <button class="ss-btn" id="ssNext" aria-label="Scroll right">&#8594;</button>
   </div>
 </section>
 
@@ -1157,6 +1324,46 @@
     <div class="footer-copy">© 2026 Vishuddhi. All rights reserved. Stoqly is an independent iOS app.</div>
   </div>
 </footer>
+
+
+<script>
+(function () {
+  var track = document.getElementById('ssTrack');
+  var prev  = document.getElementById('ssPrev');
+  var next  = document.getElementById('ssNext');
+  if (!track) return;
+
+  var STEP = 218; // card width (200) + gap (18)
+
+  prev.addEventListener('click', function () {
+    track.scrollBy({ left: -STEP * 2, behavior: 'smooth' });
+  });
+  next.addEventListener('click', function () {
+    track.scrollBy({ left: STEP * 2, behavior: 'smooth' });
+  });
+
+  // Drag-to-scroll
+  var isDragging = false, startX = 0, startScroll = 0;
+
+  track.addEventListener('mousedown', function (e) {
+    isDragging = true;
+    startX = e.pageX - track.getBoundingClientRect().left;
+    startScroll = track.scrollLeft;
+    track.style.cursor = 'grabbing';
+  });
+
+  document.addEventListener('mouseup', function () {
+    if (isDragging) { isDragging = false; track.style.cursor = 'grab'; }
+  });
+
+  track.addEventListener('mousemove', function (e) {
+    if (!isDragging) return;
+    e.preventDefault();
+    var x = e.pageX - track.getBoundingClientRect().left;
+    track.scrollLeft = startScroll - (x - startX);
+  });
+})();
+</script>
 
 </body>
 </html>
