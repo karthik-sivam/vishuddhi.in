@@ -113,7 +113,7 @@
   <header>
     <p class="app-name">Stoqly</p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: April 6, 2026 &nbsp;·&nbsp; Last updated: June 4, 2026</p>
+    <p class="meta">Effective date: April 6, 2026 &nbsp;·&nbsp; Last updated: September 3, 2026</p>
   </header>
 
   <div class="highlight">
@@ -144,9 +144,20 @@
     <li>Team member information if you invite colleagues to your workspace (Pro)</li>
   </ul>
 
+  <p><strong>Business profile and optional contact information</strong></p>
+  <ul>
+    <li>Your selected business type, your country, and your State, Union Territory, province, or region</li>
+    <li>A custom business-type description if you select “Other”</li>
+    <li>Your business name, only if you choose to provide it (optional)</li>
+    <li>Your city or town, only if you choose to provide it (optional)</li>
+    <li>Your phone or WhatsApp number only when you choose to provide it and affirmatively consent to contact</li>
+    <li>A record of the consent version and the dates when your business profile and consent were updated</li>
+  </ul>
+
   <p><strong>Usage and diagnostic data</strong></p>
   <ul>
     <li>App events and feature usage (via Amplitude and Firebase Analytics) to help us understand how the App is used and improve the experience</li>
+    <li>Business type, State or region, and — if you provide it — your city or town, plus boolean indicators showing whether a phone number was provided and contact consent was given. Before your city is sent it is standardised to a common spelling, and it is discarded entirely if it contains any digits. We do not send your phone number, your business name, or your custom “Other” business-type text to Amplitude</li>
     <li>Crash reports and diagnostic logs (via Firebase Crashlytics) to identify and fix bugs</li>
   </ul>
 
@@ -170,6 +181,8 @@
     <li>To create and manage your account and authenticate your identity</li>
     <li>To sync your inventory data across your devices via Firebase Firestore</li>
     <li>To restore your data when you reinstall or sign in on a new device</li>
+    <li>To understand the types and locations of businesses using Stoqly</li>
+    <li>When you explicitly opt in, to contact you by phone or WhatsApp for support, product research, and product updates</li>
     <li>To deliver in-app advertisements (free tier) through Google AdMob</li>
     <li>To monitor App performance and diagnose crashes via Firebase Crashlytics</li>
     <li>To understand feature usage and improve the App via Firebase Analytics and Amplitude</li>
@@ -185,7 +198,7 @@
       <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a>
     </li>
     <li>
-      <strong>Amplitude, Inc.</strong> — Product analytics to track feature usage and improve the App. Amplitude collects anonymised event data and device metadata. No inventory content is transmitted.<br>
+      <strong>Amplitude, Inc.</strong> — Product analytics to track feature usage and improve the App. Amplitude collects anonymised event data and device metadata, plus your business type, State or region, and an optional standardised city or town. No inventory content is transmitted, and phone numbers, business names, and custom business-type text are never sent to Amplitude.<br>
       <a href="https://amplitude.com/privacy" target="_blank" rel="noopener">amplitude.com/privacy</a>
     </li>
     <li>
@@ -225,6 +238,9 @@
     <li>We will permanently delete your Firestore data and Firebase Auth account within 30 days</li>
   </ul>
   <p>
+    You may withdraw phone or WhatsApp contact consent at any time by opening <strong>Profile → Business details</strong> and removing the number. This clears the active number and opt-in from your business profile.
+  </p>
+  <p>
     Uninstalling the App removes locally stored data from your device. Firebase Analytics and Crashlytics data is retained per Google's standard retention policies (up to 14 months for Analytics).
   </p>
 
@@ -240,6 +256,7 @@
   <ul>
     <li><strong>Access:</strong> Request a copy of the personal data we hold about you</li>
     <li><strong>Correction:</strong> Request correction of inaccurate data</li>
+    <li><strong>Withdraw consent:</strong> Remove your optional contact number from Business details at any time</li>
     <li><strong>Deletion:</strong> Request deletion of your account and data (see Section 7)</li>
     <li><strong>Portability:</strong> Export your inventory data via the built-in PDF and CSV export features</li>
     <li><strong>Opt-out of personalised ads:</strong> Decline ATT permission or adjust it in iOS Settings</li>
