@@ -1,0 +1,4 @@
+# app-ads.txt for vishuddhi.in — authorized digital sellers (IAB Tech Lab spec).
+# Must stay reachable at https://vishuddhi.in/app-ads.txt for AdMob to verify the app.
+# Publisher ID from Info.plist GADApplicationIdentifier: ca-app-pub-9489340523484530~5027045442
+google.com, pub-9489340523484530, DIRECT, f08c47fec0942fa0
