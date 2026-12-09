@@ -113,7 +113,7 @@
   <header>
     <p class="app-name">Stoqly</p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: April 6, 2026 &nbsp;·&nbsp; Last updated: September 3, 2026</p>
+    <p class="meta">Effective date: April 6, 2026 &nbsp;·&nbsp; Last updated: December 9, 2026</p>
   </header>
 
   <div class="highlight">
@@ -123,7 +123,7 @@
   <!-- 1 -->
   <h2>1. About This Policy</h2>
   <p>
-    This Privacy Policy describes how Stoqly ("we", "us", or "our") collects, uses, and protects information when you use our iOS application, Stoqly (the "App"), developed and published by Vishuddhi. By using the App you agree to the practices described here.
+    This Privacy Policy describes how Stoqly ("we", "us", or "our") collects, uses, and protects information when you use our Stoqly app for iPhone (iOS) and Android (the "App"), developed and published by Vishuddhi. By using the App you agree to the practices described here.
   </p>
 
   <!-- 2 -->
@@ -170,8 +170,9 @@
 
   <p><strong>Advertising identifiers</strong> <span class="badge">Free tier only</span></p>
   <ul>
-    <li>Your device's advertising identifier (IDFA / IDFV) may be used by Google AdMob to serve relevant ads, subject to your App Tracking Transparency (ATT) preference</li>
-    <li>Pro subscribers and users who purchase the "Remove Ads" subscription do not see ads and their advertising identifier is not used for ad targeting</li>
+    <li>On iPhone, your device's advertising identifier (IDFA / IDFV) may be used by Google AdMob to serve relevant ads, subject to your App Tracking Transparency (ATT) preference</li>
+    <li>On Android, your device's Android advertising ID may be used by Google AdMob to serve and measure ads. You can reset it or delete it at any time in your device's Settings → Privacy → Ads (or Settings → Google → Ads)</li>
+    <li>Pro subscribers and users who purchase "Remove Ads" do not see ads and their advertising identifier is not used for ad targeting</li>
   </ul>
 
 
@@ -186,7 +187,8 @@
     <li>To deliver in-app advertisements (free tier) through Google AdMob</li>
     <li>To monitor App performance and diagnose crashes via Firebase Crashlytics</li>
     <li>To understand feature usage and improve the App via Firebase Analytics and Amplitude</li>
-    <li>To process subscription payments (handled entirely by Apple's App Store)</li>
+    <li>To process subscription and in-app purchase payments (handled entirely by Apple's App Store on iPhone and Google Play on Android)</li>
+    <li>To unlock Pro on your account on all your devices once a subscription is confirmed</li>
   </ul>
 
   <!-- 4 -->
@@ -210,6 +212,14 @@
       <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a>
     </li>
     <li>
+      <strong>Google Play Billing (Google LLC)</strong> — Subscription and in-app purchase processing on Android. We never see or store your payment card details; we receive only a purchase confirmation to unlock your plan.<br>
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>
+    </li>
+    <li>
+      <strong>Google ML Kit (Google LLC)</strong> — On-device barcode scanning on Android. Camera frames are processed on your device and are not sent to us.<br>
+      <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">developers.google.com/ml-kit/terms</a>
+    </li>
+    <li>
       <strong>Google Sign-In (Google LLC)</strong> — Optional sign-in method.<br>
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>
     </li>
@@ -218,13 +228,16 @@
   <!-- 5 -->
   <h2>5. Data Storage and Security</h2>
   <p>
-    Your inventory data is stored locally on your device using Apple's SwiftData framework and, when you are signed in, mirrored to Firebase Firestore hosted on Google Cloud servers. Data is transmitted over encrypted HTTPS connections. We apply industry-standard security measures; however, no system is 100% secure, and we cannot guarantee absolute security.
+    Your inventory data is stored locally on your device (Apple's SwiftData framework on iPhone, an on-device database on Android) and, when you are signed in, mirrored to Firebase Firestore hosted on Google Cloud servers. Data is transmitted over encrypted HTTPS connections. We apply industry-standard security measures; however, no system is 100% secure, and we cannot guarantee absolute security.
   </p>
 
   <!-- 6 -->
-  <h2>6. App Tracking Transparency (iOS 14+)</h2>
+  <h2>6. Ad Tracking Choices</h2>
   <p>
-    On first launch the App requests permission to track your activity across apps and websites using your device's advertising identifier (IDFA), as required by Apple's App Tracking Transparency framework. If you decline, only non-personalised ads will be shown (or no ads if you are a Pro subscriber). You can change this preference at any time in <strong>Settings → Privacy & Security → Tracking</strong>.
+    <strong>iPhone (iOS 14+):</strong> On first launch the App requests permission to track your activity across apps and websites using your device's advertising identifier (IDFA), as required by Apple's App Tracking Transparency framework. If you decline, only non-personalised ads will be shown (or no ads if you are a Pro subscriber). You can change this preference at any time in <strong>Settings → Privacy & Security → Tracking</strong>.
+  </p>
+  <p>
+    <strong>Android:</strong> Google AdMob may use your Android advertising ID. You can opt out of personalised ads, or reset or delete your advertising ID, at any time in your device settings (<strong>Settings → Privacy → Ads</strong>, or <strong>Settings → Google → Ads</strong> on some devices). Pro and Remove Ads users are not shown ads.
   </p>
 
   <!-- 7 -->
@@ -233,7 +246,7 @@
     Your account and associated inventory data are retained for as long as your account remains active. To delete your account and all associated cloud data:
   </p>
   <ul>
-    <li>Use the in-app option: Profile → Delete Account</li>
+    <li>Use the in-app option: Profile → Delete Account (iPhone and Android)</li>
     <li>Or email us at <a href="mailto:support@vishuddhi.in">support@vishuddhi.in</a> with the subject line "Delete My Account"</li>
     <li>We will permanently delete your Firestore data and Firebase Auth account within 30 days</li>
   </ul>
