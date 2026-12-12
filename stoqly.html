@@ -1421,8 +1421,8 @@
         <div class="hint">Use the Google account signed in to Play Store on your Android phone.</div>
 
         <div class="hp-field" aria-hidden="true">
-          <label for="betaWebsite">Leave this empty</label>
-          <input type="text" id="betaWebsite" name="website" tabindex="-1" autocomplete="off" />
+          <label for="betaWebsite">Do not fill this in</label>
+          <input type="text" id="betaWebsite" name="b_hp_7q2" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore />
         </div>
 
         <label class="beta-check" for="betaConsent">
@@ -1770,7 +1770,8 @@
 
   function clean(v) { return (v || '').trim().toLowerCase(); }
   function valid() { var e = clean(emailEl.value); return EMAIL_RE.test(e) && e.length <= 254; }
-  function refresh() { btn.disabled = !(consentEl.checked && emailEl.value.trim()); }
+  var submitting = false;
+  function refresh() { btn.disabled = submitting || !(consentEl.checked && emailEl.value.trim()); }
   function show(text, kind) { msg.textContent = text; msg.className = 'beta-msg show ' + kind; }
   function success(email) {
     form.style.display = 'none';
@@ -1794,6 +1795,9 @@
 
     if (!BETA_API_KEY) { mailFallback(email); return; }
 
+    if (submitting) return;
+    submitting = true;
+    emailEl.readOnly = true;
     btn.disabled = true;
     btn.textContent = 'Joining…';
     var base = 'projects/' + PROJECT + '/databases/(default)/documents';
@@ -1825,6 +1829,8 @@
         throw new Error(status || ('HTTP ' + r.status));
       });
     }).catch(function () {
+      submitting = false;
+      emailEl.readOnly = false;
       btn.disabled = false;
       btn.textContent = 'Join beta & get 1 year Pro';
       msg.innerHTML = '';
