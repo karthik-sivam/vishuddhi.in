@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stoqly — Inventory Management for Small Businesses</title>
-  <meta name="description" content="Stoqly is a smart inventory management app for small businesses. Track stock, scan barcodes, sync across devices, and manage your team — all from your iPhone." />
+  <title>Stoqly: Inventory, Billing &amp; Khata App for Small Businesses</title>
+  <meta name="description" content="Stoqly is an inventory, billing and khata app for small businesses. Track stock, give bills, manage customer dues, scan barcodes and let AI do the typing. Free on iPhone, Android in beta." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -803,9 +803,240 @@
       .ss-track-wrap::before,
       .ss-track-wrap::after { display: none; }
     }
+
+    /* ── 2.0 additions ───────────────────────────── */
+    .hero .hero-icon { display: block; margin: 0 auto 28px; }
+    .hero .hero-eyebrow { display: block; }
+    section[id] { scroll-margin-top: 64px; }
+    .btn-android {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--navy);
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: background .2s;
+    }
+    .btn-android:hover { background: #e8fbf8; text-decoration: none; }
+    .btn-android .tag {
+      background: var(--gold);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .offer-strip {
+      background: linear-gradient(90deg, #fff7e6, #fdf2e2);
+      border-bottom: 1px solid #f3dfbf;
+      color: #7a4a00;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      padding: 9px 16px;
+      line-height: 1.5;
+    }
+    .offer-strip a { color: #7a4a00; text-decoration: underline; }
+
+    .new-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+      vertical-align: 2px;
+    }
+
+    .whats-new {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .wn-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+    }
+    .wn-card .wn-icon { font-size: 26px; margin-bottom: 10px; }
+    .wn-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .wn-card p { font-size: 13.5px; color: var(--secondary); line-height: 1.6; }
+
+    .lang-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .lang-cloud span {
+      background: var(--teal-dim);
+      color: #0b6b62;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 14px;
+    }
+
+    /* Android beta */
+    .beta-section {
+      padding: 72px 24px;
+      background: linear-gradient(135deg, #0b2a1f 0%, var(--navy) 100%);
+      color: #fff;
+    }
+    .beta-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .beta-section .section-tag { color: #3ddc84; }
+    .beta-section .section-title { color: #fff; }
+    .beta-section .section-sub { color: rgba(255,255,255,0.62); margin-bottom: 20px; }
+    .beta-perks { list-style: none; padding: 0; }
+    .beta-perks li {
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.82);
+      padding: 6px 0 6px 28px;
+      position: relative;
+    }
+    .beta-perks li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #3ddc84;
+      color: #0b2a1f;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .beta-card {
+      background: #fff;
+      color: var(--text);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+    .beta-card h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 4px; }
+    .beta-card .beta-card-sub { font-size: 13px; color: var(--secondary); margin-bottom: 18px; }
+    .beta-card label.field-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .beta-card input[type="email"] {
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fafafa;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .beta-card input[type="email"]:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-dim);
+      background: #fff;
+    }
+    .beta-card .hint { font-size: 12px; color: var(--secondary); margin-top: 6px; }
+    .beta-check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 18px 0 20px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .beta-check input {
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      accent-color: var(--teal);
+    }
+    .beta-submit {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--teal);
+      border: 0;
+      border-radius: 12px;
+      padding: 13px;
+      cursor: pointer;
+      transition: background .2s, opacity .2s;
+    }
+    .beta-submit:hover { background: var(--teal-light); }
+    .beta-submit:disabled { opacity: .55; cursor: not-allowed; }
+    .beta-msg { font-size: 13.5px; margin-top: 12px; line-height: 1.5; display: none; }
+    .beta-msg.show { display: block; }
+    .beta-msg.ok { color: #0b6b62; }
+    .beta-msg.err { color: #c0392b; }
+    .beta-done { display: none; text-align: center; padding: 10px 0; }
+    .beta-done .big { font-size: 40px; margin-bottom: 8px; }
+    .beta-done h3 { margin-bottom: 6px; }
+    .beta-done p { font-size: 14px; color: var(--secondary); }
+    .beta-fine { font-size: 11.5px; color: var(--secondary); margin-top: 14px; line-height: 1.5; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .price-was {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--secondary);
+      text-decoration: line-through;
+      margin-right: 6px;
+      letter-spacing: 0;
+    }
+    .offer-box {
+      background: #fff7e6;
+      border: 1px solid #f3dfbf;
+      color: #7a4a00;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .offer-box strong { color: #5c3800; }
+
+    @media (max-width: 760px) {
+      .beta-inner { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 64px 20px 56px; }
+      .hero-buttons a { width: 100%; justify-content: center; }
+      .compare-table th, .compare-table td { padding: 12px 12px; font-size: 13px; }
+      .compare-table td:not(:first-child) { font-size: 13px; }
+      .beta-section { padding: 56px 20px; }
+      .section { padding: 56px 20px; }
+    }
+
   </style>
 </head>
 <body>
+
+<!-- ── Launch offer strip ────────────────────────── -->
+<div class="offer-strip">
+  🎉 Launch offer for new Pro subscribers in India: ₹249/month for 6 months or ₹1,999 for the first year. Ends 31 Jan 2027. <a href="#pricing">See pricing</a>
+</div>
 
 <!-- ── Nav ──────────────────────────────────────── -->
 <nav>
@@ -815,10 +1046,10 @@
       Stoqly
     </a>
     <ul class="nav-links">
-      <li><a href="#screenshots">Screenshots</a></li>
+      <li><a href="#whats-new">What's new</a></li>
       <li><a href="#features">Features</a></li>
-      <li><a href="#how-it-works">How it works</a></li>
       <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#android-beta">Android beta</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="support.html">Support</a></li>
       <li><a href="#download" class="nav-cta">Download Free</a></li>
@@ -830,35 +1061,82 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-icon"><img src="stoqly-icon.png" alt="Stoqly app icon" /></div>
-    <div class="hero-eyebrow">iOS Inventory App</div>
+    <div class="hero-eyebrow">Inventory · Billing · Khata</div>
     <div style="font-size:clamp(38px,7vw,60px);font-weight:900;letter-spacing:-2px;color:#fff;margin-bottom:10px;">Stoqly</div>
-    <h1>Inventory that <span>actually makes sense</span></h1>
-    <p>Stoqly is a smart, lightweight inventory management app built for small businesses — shops, cafes, restaurants, warehouses, and anyone who tracks stock.</p>
+    <h1>Stock, bills and khata.<br><span>All in one app.</span></h1>
+    <p>Track stock, give bills, keep your customer khata and let AI do the typing. Built for shops, cafés, restaurants and warehouses, in your language.</p>
     <div class="hero-buttons">
       <a href="https://apps.apple.com/in/app/stoqly-smart-inventory/id6763451242" class="btn-primary" target="_blank" rel="noopener">
         <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
         Download on the App Store
       </a>
-      <a href="#pricing" class="btn-secondary">View Pricing</a>
+      <a href="#android-beta" class="btn-android">
+        <svg width="18" height="18" fill="#3ddc84" viewBox="0 0 24 24" style="flex-shrink:0;"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.43 11.43 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 1.25-1.25A1.25 1.25 0 0 1 7 15.25zm10 0A1.25 1.25 0 1 1 18.25 14 1.25 1.25 0 0 1 17 15.25z"/></svg>
+        Android beta <span class="tag">1 yr Pro free</span>
+      </a>
     </div>
     <div class="hero-pills">
+      <span class="hero-pill">🧾 Billing</span>
+      <span class="hero-pill">📒 Khata</span>
+      <span class="hero-pill">🤖 AI Smart Sales</span>
       <span class="hero-pill">🔍 Barcode Scanner</span>
-      <span class="hero-pill">☁️ Cloud Sync</span>
-      <span class="hero-pill">🤖 AI Assist</span>
-      <span class="hero-pill">💰 Smart Sales</span>
-      <span class="hero-pill">👥 Team Access</span>
-      <span class="hero-pill">📊 Analytics</span>
-      <span class="hero-pill">🔔 Low-Stock Alerts</span>
+      <span class="hero-pill">☁️ Free Cloud Sync</span>
+      <span class="hero-pill">🖨️ Receipt Printing</span>
+      <span class="hero-pill">💬 Ask AI</span>
+      <span class="hero-pill">🌐 15 languages</span>
     </div>
   </div>
 </section>
+
+<!-- ── What's new in 2.0 ─────────────────────────── -->
+<section class="section section-alt" id="whats-new">
+  <div class="section-inner">
+    <div class="section-tag">New in Stoqly 2.0</div>
+    <h2 class="section-title">Billing and khata, built right into your stock</h2>
+    <p class="section-sub">Give a bill and your stock updates by itself. Sell on credit and the khata keeps count. No second app, no notebook, no double entry.</p>
+    <div class="whats-new">
+      <div class="wn-card">
+        <div class="wn-icon">🧾</div>
+        <h3>Bills in seconds</h3>
+        <p>Quick Bill for walk-in customers, scan barcodes one after another, hold a bill while you serve the next customer. Cash, UPI or udhaar.</p>
+      </div>
+      <div class="wn-card">
+        <div class="wn-icon">📒</div>
+        <h3>Digital khata</h3>
+        <p>Every credit sale goes into the customer's khata. See who owes what on one "To collect" card and record payments with one tap.</p>
+      </div>
+      <div class="wn-card">
+        <div class="wn-icon">📸</div>
+        <h3>Smart Bill &amp; Smart Khata</h3>
+        <p>Snap a handwritten bill, speak a khata entry, or photograph your old credit notebook. AI turns it into bills and khata entries for you to confirm.</p>
+      </div>
+      <div class="wn-card">
+        <div class="wn-icon">💬</div>
+        <h3>Reminders in their language</h3>
+        <p>Send payment reminders by WhatsApp or SMS in your customer's language, with your shop's UPI QR on the bill if you add one.</p>
+      </div>
+      <div class="wn-card">
+        <div class="wn-icon">🖨️</div>
+        <h3>Share or print</h3>
+        <p>Share bills as PDF, print with AirPrint, or use a Bluetooth thermal receipt printer (Pro).</p>
+      </div>
+      <div class="wn-card">
+        <div class="wn-icon">🎁</div>
+        <h3>Refer a shop, both get Pro</h3>
+        <p>Invite another shop owner. When they join, you both get a month of Stoqly Pro.</p>
+      </div>
+    </div>
+    <p class="pricing-note" style="text-align:left;margin-top:24px;">Prefer your current billing software? Keep it. Stoqly asks once how you give bills, and you can switch any time in Settings.</p>
+  </div>
+</section>
+
 
 <!-- ── Screenshots ───────────────────────────────── -->
 <section class="screenshots-section" id="screenshots">
   <div class="screenshots-header">
     <div class="section-tag">App Screenshots</div>
     <h2 class="section-title">See Stoqly in action</h2>
-    <p class="section-sub">From dashboard to AI invoice import — everything your business needs, beautifully designed for iPhone.</p>
+    <p class="section-sub">From dashboard to AI invoice import, everything your business needs in one app.</p>
   </div>
   <div class="ss-track-wrap">
     <div class="ss-track" id="ssTrack">
@@ -902,6 +1180,7 @@
   </div>
 </section>
 
+
 <!-- ── Who it's for ──────────────────────────────── -->
 <section class="section section-alt">
   <div class="section-inner">
@@ -943,161 +1222,225 @@
   </div>
 </section>
 
+
 <!-- ── Features ──────────────────────────────────── -->
 <section class="section" id="features">
   <div class="section-inner">
     <div class="section-tag">Features</div>
-    <h2 class="section-title">Everything you need, nothing you don't</h2>
-    <p class="section-sub">Stoqly keeps inventory simple. No bloated menus, no confusing setups — just the tools that matter for day-to-day stock management.</p>
+    <h2 class="section-title">Everything your shop needs, nothing it doesn't</h2>
+    <p class="section-sub">Stock, sales, bills and khata in one simple app. No bloated menus and no accounting jargon, just the tools you use every day.</p>
 
     <div class="feature-grid">
 
       <div class="feature-card">
-        <div class="feature-icon icon-teal">🏪</div>
-        <h3>Storage Areas</h3>
-        <p>Organise your inventory into named storage areas — shelves, fridges, storerooms, floor sections. Each area is independent and fully searchable.</p>
+        <div class="feature-icon icon-gold">🧾</div>
+        <h3>Billing <span class="new-badge">New</span></h3>
+        <p>Give proper bills from the same app that tracks your stock. Every bill deducts stock automatically, and cancelling a bill puts it back.</p>
         <ul class="feature-list">
-          <li>Up to 5 areas on the free plan</li>
-          <li>Unlimited areas on Pro</li>
-          <li>Custom names, icons, and colours</li>
-          <li>Instant search across all areas</li>
+          <li>Quick Bill for walk-in customers</li>
+          <li>Continuous barcode scan and hold bill</li>
+          <li>Cash, UPI or udhaar (pay later)</li>
+          <li>Share as PDF, WhatsApp, SMS or email</li>
+          <li>Optional shop UPI QR on bills</li>
         </ul>
       </div>
 
       <div class="feature-card">
-        <div class="feature-icon icon-blue">📋</div>
-        <h3>Inventory Items</h3>
-        <p>Add items with photos, barcodes, units of measure, categories, cost price, and reorder levels. Everything in one place, no spreadsheets needed.</p>
+        <div class="feature-icon icon-teal">📒</div>
+        <h3>Khata (Customer Dues) <span class="new-badge">New</span></h3>
+        <p>Your credit notebook, digital. Udhaar sales land in the customer's khata on their own, and payments are one tap away.</p>
         <ul class="feature-list">
-          <li>Unlimited items on all plans</li>
-          <li>Custom units of measure (kg, litres, pcs, boxes…)</li>
-          <li>Cost and value tracking</li>
-          <li>Low-stock threshold per item</li>
-          <li>Batch and expiry date tracking</li>
+          <li>"To collect" total at a glance</li>
+          <li>Full history per customer</li>
+          <li>Reminders in the customer's language</li>
+          <li>Import your old notebook with a photo</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon icon-purple">🤖</div>
+        <h3>AI that does the typing</h3>
+        <p>Speak, snap or upload, and Stoqly's AI fills it in. You always review before anything is saved.</p>
+        <ul class="feature-list">
+          <li>Smart Sales: voice, photo, text, CSV &amp; PDF (Pro)</li>
+          <li>Smart Bill and Smart Khata <span class="new-badge">New</span></li>
+          <li>Supplier invoice photo to stock</li>
+          <li>Count stock by voice, photo or sheet</li>
+          <li>Other AI features: 3 free a month each, unlimited on Pro</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon icon-teal">🏪</div>
+        <h3>Storage Areas &amp; Items</h3>
+        <p>Organise stock into shelves, fridges, storerooms or branches. Add items with photos, barcodes, units, cost and reorder levels.</p>
+        <ul class="feature-list">
+          <li>5 areas and 50 items per area free</li>
+          <li>Unlimited on Pro</li>
+          <li>Custom units (kg, litres, pcs, boxes…)</li>
+          <li>Batch and expiry tracking</li>
         </ul>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon icon-gold">📷</div>
         <h3>Barcode Scanner</h3>
-        <p>Scan any product barcode with your iPhone camera. Supported on all common symbologies — EAN, UPC, QR, Code128, ITF14, and more.</p>
+        <p>Scan barcodes with your phone camera. No extra hardware. Works with EAN, UPC, QR, Code 128, ITF-14 and more.</p>
         <ul class="feature-list">
-          <li>No external hardware needed</li>
-          <li>Manual entry fallback</li>
           <li>Instant item lookup or creation</li>
-          <li>Scan to count, scan to find</li>
+          <li>Product lookup for new barcodes</li>
+          <li>Bulk scan with the camera kept open (Pro)</li>
+          <li>Manual entry fallback</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon icon-green">🔢</div>
+        <h3>Stock Counting</h3>
+        <p>Run stock counts in minutes. Tap, scan or speak counts and Stoqly flags any difference straight away.</p>
+        <ul class="feature-list">
+          <li>Quick count and audit mode</li>
+          <li>Count history per item</li>
+          <li>Adjustments logged to activity feed</li>
         </ul>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon icon-teal">📊</div>
-        <h3>Dashboard & Analytics</h3>
-        <p>See the health of your entire inventory at a glance — total value, low-stock items, recent activity, and trend insights.</p>
+        <h3>Dashboard &amp; Reports</h3>
+        <p>Revenue, profit and stock health at a glance, with stock and sales reports you can share or print.</p>
         <ul class="feature-list">
-          <li>Total inventory value</li>
-          <li>Low-stock and out-of-stock counts</li>
-          <li>Category breakdown</li>
-          <li>Activity feed with timestamps</li>
-          <li>Advanced charts on Pro</li>
+          <li>Total stock value and profit</li>
+          <li>Items sold and low-stock reports</li>
+          <li>PDF and CSV export (free)</li>
+          <li>Full history and advanced analytics on Pro</li>
         </ul>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon icon-green">🔔</div>
         <h3>Low-Stock Alerts</h3>
-        <p>Set a minimum quantity for any item and Stoqly will send a push notification the moment stock falls below it — so you never run out unexpectedly.</p>
+        <p>Set a minimum quantity per item and get a push notification the moment stock falls below it.</p>
         <ul class="feature-list">
-          <li>Per-item threshold settings</li>
-          <li>Push notifications via system</li>
-          <li>Alert summary on dashboard</li>
-          <li>Works in the background</li>
+          <li>Per-item thresholds</li>
+          <li>Reorder list you can share</li>
+          <li>Alert summary on the dashboard</li>
         </ul>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon icon-blue">☁️</div>
-        <h3>Cloud Sync (Pro)</h3>
-        <p>All your data syncs in real-time to the cloud via Firestore. Switch between devices instantly, and your inventory is always up to date — even offline.</p>
+        <h3>Cloud Sync, free</h3>
+        <p>Your data syncs to the cloud on every plan. Change phones or use two devices and everything is there. Works offline and syncs when you reconnect.</p>
         <ul class="feature-list">
           <li>Real-time sync across devices</li>
-          <li>Works offline, syncs on reconnect</li>
+          <li>Works offline</li>
           <li>Automatic backup</li>
-          <li>Secure — only your data, no sharing</li>
         </ul>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon icon-purple">👥</div>
-        <h3>Team Collaboration (Pro)</h3>
-        <p>Invite staff members to your workspace. Control who can view, edit, or manage inventory without sharing your account credentials.</p>
+        <h3>Team Access (Pro)</h3>
+        <p>Invite staff to your shop without sharing your password. Everyone works on the same live stock.</p>
         <ul class="feature-list">
-          <li>Invite members via email</li>
-          <li>Role-based access (Owner / Member)</li>
-          <li>Members share the same live data</li>
+          <li>Invite by email from Settings</li>
+          <li>Owner and member roles</li>
           <li>Activity log shows who did what</li>
         </ul>
       </div>
 
       <div class="feature-card">
+        <div class="feature-icon icon-blue">🌐</div>
+        <h3>Your language, your currency</h3>
+        <p>Use Stoqly in 15 languages, written the way people talk in shops. Any currency, set once in Settings.</p>
+        <div class="lang-cloud">
+          <span>English</span><span>हिन्दी</span><span>தமிழ்</span><span>తెలుగు</span><span>ಕನ್ನಡ</span><span>മലയാളം</span><span>العربية</span><span>Français</span><span>Deutsch</span><span>Español</span><span>Português</span><span>Русский</span><span>Bahasa Indonesia</span><span>日本語</span><span>简体中文</span>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon icon-teal">💬</div>
+        <h3>Ask AI</h3>
+        <p>Stuck? Ask Stoqly's built-in AI helper how to do anything in the app, in plain words, and get step-by-step answers.</p>
+        <ul class="feature-list">
+          <li>Quick questions to get started</li>
+          <li>Answers in your language</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
         <div class="feature-icon icon-gold">📥</div>
-        <h3>Import & Export</h3>
-        <p>Bring in existing data from a CSV or Excel file in minutes. Import purchase invoices directly from a PDF or photo. Export your full inventory as a clean CSV or a branded PDF report whenever you need it.</p>
+        <h3>Import &amp; Export</h3>
+        <p>Bring in your stock list from CSV or Excel in minutes, and export everything whenever you need it.</p>
         <ul class="feature-list">
-          <li>Bulk import from CSV / XLSX</li>
-          <li>Smart column mapping</li>
-          <li>AI-powered purchase invoice import (PDF / photo)</li>
-          <li>CSV export (free)</li>
-          <li>PDF report export (Pro)</li>
-        </ul>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon icon-teal">🤖</div>
-        <h3>AI Smart Sales</h3>
-        <p>Record sales the way that suits you — snap a photo of a receipt, speak the items aloud, type a quick note, or upload a CSV or PDF. Stoqly's AI reads it and maps every item to your inventory automatically.</p>
-        <ul class="feature-list">
-          <li>Photo, voice, text, CSV &amp; PDF sales entry</li>
-          <li>Auto-maps items to existing inventory</li>
-          <li>Review and edit before confirming</li>
-          <li>Smart search across your inventory</li>
-        </ul>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon icon-green">🔢</div>
-        <h3>Inventory Counting</h3>
-        <p>Run stock counts directly in the app. Scan or tap items to record actual quantities, and let Stoqly flag any discrepancies instantly.</p>
-        <ul class="feature-list">
-          <li>Count with or without scanner</li>
-          <li>Count history per item</li>
-          <li>Timestamps for every count</li>
-          <li>Adjustments logged to activity feed</li>
-        </ul>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon icon-blue">🌍</div>
-        <h3>Multi-Currency Support</h3>
-        <p>Set your preferred currency and all cost, value, and reporting figures display accordingly — out of the box, no configuration needed.</p>
-        <ul class="feature-list">
-          <li>Supports all major currencies</li>
-          <li>Consistent formatting throughout app</li>
-          <li>Change currency in Settings anytime</li>
+          <li>Bulk CSV / Excel import with smart column mapping (Pro)</li>
+          <li>AI purchase invoice import (PDF / photo)</li>
+          <li>CSV and PDF export (free)</li>
         </ul>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon icon-red">🔒</div>
-        <h3>Privacy & Security</h3>
-        <p>Your data belongs to you. Stoqly does not share inventory data with third parties, and all cloud data is secured under your account credentials.</p>
+        <h3>Privacy &amp; Security</h3>
+        <p>Your data belongs to you. Stoqly never sells or shares your business data, and never handles your customers' money.</p>
         <ul class="feature-list">
-          <li>Secure Firebase authentication</li>
+          <li>Secure sign-in with Apple, Google or email</li>
           <li>Data isolated per account</li>
-          <li>Optional ad tracking opt-out</li>
           <li>Delete your account and data anytime</li>
         </ul>
       </div>
 
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Android beta ──────────────────────────────── -->
+<section class="beta-section" id="android-beta">
+  <div class="beta-inner">
+    <div>
+      <div class="section-tag">Stoqly for Android · Beta</div>
+      <h2 class="section-title">Join the Android beta and get 1 year of Pro free</h2>
+      <p class="section-sub">Stoqly is coming to Android. Be one of our first testers, help us polish it before launch, and get a full year of Stoqly Pro on us.</p>
+      <ul class="beta-perks">
+        <li>Early access from the Google Play Store</li>
+        <li>1 year of Stoqly Pro, free</li>
+        <li>Same account and data as the iPhone app</li>
+        <li>Your feedback shapes the launch</li>
+      </ul>
+    </div>
+
+    <div class="beta-card">
+      <form id="betaForm" novalidate>
+        <h3>Enroll in the beta</h3>
+        <p class="beta-card-sub">Takes 10 seconds. We'll add you to the tester list.</p>
+
+        <label class="field-label" for="betaEmail">Gmail ID used on your Play Store</label>
+        <input type="email" id="betaEmail" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="yourname@gmail.com" required />
+        <div class="hint">Use the Google account signed in to Play Store on your Android phone.</div>
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="betaWebsite">Do not fill this in</label>
+          <input type="text" id="betaWebsite" name="b_hp_7q2" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore />
+        </div>
+
+        <label class="beta-check" for="betaConsent">
+          <input type="checkbox" id="betaConsent" name="joinBeta" required />
+          <span>Yes, add me to the Stoqly Android beta testers and give me 1 year of Stoqly Pro free.</span>
+        </label>
+
+        <button type="submit" class="beta-submit" id="betaSubmit" disabled>Join beta &amp; get 1 year Pro</button>
+        <div class="beta-msg" id="betaMsg" role="status" aria-live="polite"></div>
+
+        <p class="beta-fine">We only use this email to add you to the Google Play test and to contact you about the beta. Pro is free for 12 months from when it's turned on for your account. See our <a href="privacy.html">Privacy Policy</a>.</p>
+      </form>
+
+      <div class="beta-done" id="betaDone">
+        <div class="big">🎉</div>
+        <h3>You're on the list!</h3>
+        <p>We'll add <strong id="betaDoneEmail"></strong> to the Stoqly Android testers and email you the Play Store link soon.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1113,7 +1456,7 @@
       <div class="step">
         <div class="step-num">1</div>
         <h3>Create an account</h3>
-        <p>Sign up with email or Google. Your data is linked to your account and syncs automatically across your devices on Pro.</p>
+        <p>Sign in with Apple, Google or email. Your data syncs to the cloud automatically, on every plan.</p>
       </div>
       <div class="step">
         <div class="step-num">2</div>
@@ -1127,59 +1470,62 @@
       </div>
       <div class="step">
         <div class="step-num">4</div>
-        <h3>Track &amp; manage</h3>
-        <p>Update counts, get low-stock alerts, run reports, and invite your team. Stoqly keeps everything in sync automatically.</p>
+        <h3>Sell, bill &amp; track</h3>
+        <p>Give bills, keep khata, get low-stock alerts and run reports. Stoqly keeps stock up to date with every sale.</p>
       </div>
     </div>
   </div>
 </section>
+
 
 <!-- ── Pricing ───────────────────────────────────── -->
 <section class="section" id="pricing">
   <div class="section-inner">
     <div class="section-tag">Pricing</div>
     <h2 class="section-title">Simple, honest pricing</h2>
-    <p class="section-sub">Start free for as long as you like. Upgrade to Pro when you need unlimited storages, cloud sync, and team features.</p>
+    <p class="section-sub">Start free for as long as you like. Cloud sync, PDF export and alerts are free for everyone. Upgrade to Pro when your shop grows.</p>
 
     <div class="pricing-grid">
 
       <div class="pricing-card">
         <div class="pricing-tier">Free</div>
-        <div class="pricing-price">$0</div>
+        <div class="pricing-price">₹0</div>
         <div class="pricing-period">Forever free</div>
-        <div class="pricing-row"><span class="check">✓</span> Up to 5 storage areas</div>
-        <div class="pricing-row"><span class="check">✓</span> Unlimited items</div>
-        <div class="pricing-row"><span class="check">✓</span> Barcode scanner</div>
-        <div class="pricing-row"><span class="check">✓</span> Basic dashboard</div>
-        <div class="pricing-row"><span class="check">✓</span> CSV export</div>
+        <div class="pricing-row"><span class="check">✓</span> 5 storage areas, 50 items each</div>
+        <div class="pricing-row"><span class="check">✓</span> Unlimited walk-in bills</div>
+        <div class="pricing-row"><span class="check">✓</span> 30 customer bills a month</div>
+        <div class="pricing-row"><span class="check">✓</span> Khata for 50 customers</div>
+        <div class="pricing-row"><span class="check">✓</span> 3 free uses a month of most AI features</div>
+        <div class="pricing-row"><span class="check">✓</span> Cloud sync across devices</div>
+        <div class="pricing-row"><span class="check">✓</span> PDF &amp; CSV export, AirPrint</div>
         <div class="pricing-row"><span class="check">✓</span> Low-stock alerts</div>
-        <div class="pricing-row"><span class="cross">✗</span> Cloud sync</div>
-        <div class="pricing-row"><span class="cross">✗</span> Team collaboration</div>
-        <div class="pricing-row"><span class="cross">✗</span> PDF reports</div>
-        <div class="pricing-row"><span class="cross">✗</span> Advanced analytics</div>
+        <div class="pricing-row"><span class="check">✓</span> 30 days of analytics</div>
+        <div class="pricing-row"><span class="cross">✗</span> Team access</div>
         <a href="#download" class="pricing-cta">Get Started Free</a>
       </div>
 
       <div class="pricing-card pro">
-        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-badge">Launch offer</div>
         <div class="pricing-tier">Pro</div>
-        <div class="pricing-price">$4.99</div>
-        <div class="pricing-period">per month · or $39.99/year (save 33%)</div>
-        <div class="pricing-row"><span class="check">✓</span> Unlimited storage areas</div>
-        <div class="pricing-row"><span class="check">✓</span> Unlimited items</div>
-        <div class="pricing-row"><span class="check">✓</span> Barcode scanner</div>
-        <div class="pricing-row"><span class="check">✓</span> Advanced analytics</div>
-        <div class="pricing-row"><span class="check">✓</span> CSV + PDF export</div>
-        <div class="pricing-row"><span class="check">✓</span> Cloud sync &amp; backup</div>
-        <div class="pricing-row"><span class="check">✓</span> Team collaboration</div>
-        <div class="pricing-row"><span class="check">✓</span> AI reorder suggestions</div>
-        <div class="pricing-row"><span class="check">✓</span> Remove ads</div>
-        <a href="#download" class="pricing-cta">Try Pro Free</a>
+        <div class="pricing-price"><span class="price-was">₹499</span>₹249</div>
+        <div class="pricing-period">per month for your first 6 months, then ₹499/month</div>
+        <div class="offer-box">Or yearly: <strong><span style="text-decoration:line-through;font-weight:500;">₹3,999</span> ₹1,999 for the first year</strong>, then ₹3,999/year.<br>New subscribers in India. Offer ends 31 Jan 2027.</div>
+        <div class="pricing-row"><span class="check">✓</span> Unlimited storage areas and items</div>
+        <div class="pricing-row"><span class="check">✓</span> Unlimited customer bills</div>
+        <div class="pricing-row"><span class="check">✓</span> Unlimited khata customers</div>
+        <div class="pricing-row"><span class="check">✓</span> Unlimited AI: Smart Sales, Smart Bill, invoice import, AI counts</div>
+        <div class="pricing-row"><span class="check">✓</span> Bluetooth receipt printing</div>
+        <div class="pricing-row"><span class="check">✓</span> Bills without the Stoqly footer</div>
+        <div class="pricing-row"><span class="check">✓</span> Team access</div>
+        <div class="pricing-row"><span class="check">✓</span> Bulk barcode scan and CSV / Excel import</div>
+        <div class="pricing-row"><span class="check">✓</span> Full history and advanced analytics</div>
+        <div class="pricing-row"><span class="check">✓</span> No ads</div>
+        <a href="#download" class="pricing-cta">Get Pro</a>
       </div>
 
     </div>
 
-    <p class="pricing-note">All subscriptions managed via Apple. Cancel anytime from iPhone Settings → Apple ID → Subscriptions.</p>
+    <p class="pricing-note">Prices shown are for India; other countries see local prices in the store. Subscriptions renew automatically and are managed by the App Store (or Google Play on Android). Cancel anytime from your store's subscription settings.</p>
 
     <!-- Full comparison table -->
     <div style="margin-top:48px;">
@@ -1194,44 +1540,48 @@
             </tr>
           </thead>
           <tbody>
-            <tr class="compare-section"><td colspan="3">Storage & Items</td></tr>
+            <tr class="compare-section"><td colspan="3">Billing &amp; Khata</td></tr>
+            <tr><td>Walk-in bills</td><td class="yes">✓ Unlimited</td><td class="yes">✓ Unlimited</td></tr>
+            <tr><td>Customer bills</td><td class="partial">30 / month</td><td class="yes">✓ Unlimited</td></tr>
+            <tr><td>Khata customers</td><td class="partial">Up to 50</td><td class="yes">✓ Unlimited</td></tr>
+            <tr><td>Payment reminders (WhatsApp / SMS)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Bill PDF, share &amp; AirPrint</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Bluetooth thermal printing</td><td class="no">✗</td><td class="yes">✓</td></tr>
+            <tr><td>Bills without Stoqly footer</td><td class="no">✗</td><td class="yes">✓</td></tr>
+
+            <tr class="compare-section"><td colspan="3">Stock</td></tr>
             <tr><td>Storage areas</td><td class="partial">Up to 5</td><td class="yes">✓ Unlimited</td></tr>
-            <tr><td>Inventory items</td><td class="yes">✓ Unlimited</td><td class="yes">✓ Unlimited</td></tr>
-            <tr><td>Units of measure</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>Batch & expiry tracking</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>Custom categories</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Items per storage area</td><td class="partial">Up to 50</td><td class="yes">✓ Unlimited</td></tr>
+            <tr><td>Units, categories, batch &amp; expiry</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Barcode scanner &amp; product lookup</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Bulk barcode scan</td><td class="no">✗</td><td class="yes">✓</td></tr>
+            <tr><td>CSV / Excel bulk import</td><td class="no">✗</td><td class="yes">✓</td></tr>
 
-            <tr class="compare-section"><td colspan="3">Scanning & Import</td></tr>
-            <tr><td>Barcode scanner</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>CSV bulk import</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>Excel (.xlsx) import</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>AI voice & photo add</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr class="compare-section"><td colspan="3">AI</td></tr>
+            <tr><td>Smart Sales (voice, photo, text, CSV, PDF)</td><td class="no">✗</td><td class="yes">✓</td></tr>
+            <tr><td>Smart Bill &amp; Smart Khata</td><td class="partial">3 / month each</td><td class="yes">✓ Unlimited</td></tr>
+            <tr><td>AI purchase invoice import</td><td class="partial">3 / month</td><td class="yes">✓ Unlimited</td></tr>
+            <tr><td>AI voice, photo &amp; sheet counts</td><td class="partial">3 / month each</td><td class="yes">✓ Unlimited</td></tr>
+            <tr><td>Ask AI help</td><td class="partial">5 / month</td><td class="yes">✓ Unlimited</td></tr>
 
-            <tr class="compare-section"><td colspan="3">Export & Reports</td></tr>
-            <tr><td>CSV export</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>PDF report export</td><td class="no">✗</td><td class="yes">✓</td></tr>
-            <tr><td>Advanced analytics & charts</td><td class="no">✗</td><td class="yes">✓</td></tr>
-
-            <tr class="compare-section"><td colspan="3">Sync & Collaboration</td></tr>
-            <tr><td>Cloud sync & backup</td><td class="no">✗</td><td class="yes">✓ Real-time</td></tr>
-            <tr><td>Multi-device access</td><td class="no">✗</td><td class="yes">✓</td></tr>
-            <tr><td>Team member invites</td><td class="no">✗</td><td class="yes">✓</td></tr>
-            <tr><td>Role-based access</td><td class="no">✗</td><td class="yes">✓</td></tr>
+            <tr class="compare-section"><td colspan="3">Reports &amp; Sync</td></tr>
+            <tr><td>Cloud sync &amp; backup</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>PDF &amp; CSV export</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Analytics history</td><td class="partial">30 days</td><td class="yes">✓ Full</td></tr>
+            <tr><td>Low-stock push notifications</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Team access &amp; roles</td><td class="no">✗</td><td class="yes">✓</td></tr>
             <tr><td>Activity log</td><td class="yes">✓</td><td class="yes">✓</td></tr>
 
-            <tr class="compare-section"><td colspan="3">Alerts & AI</td></tr>
-            <tr><td>Low-stock push notifications</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>AI reorder suggestions</td><td class="no">✗</td><td class="yes">✓</td></tr>
-
             <tr class="compare-section"><td colspan="3">Experience</td></tr>
+            <tr><td>15 languages &amp; any currency</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><td>Ad-free</td><td class="no">✗</td><td class="yes">✓</td></tr>
-            <tr><td>Multi-currency</td><td class="yes">✓</td><td class="yes">✓</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 </section>
+
 
 <!-- ── FAQ ───────────────────────────────────────── -->
 <section class="section section-alt" id="faq">
@@ -1244,52 +1594,72 @@
 
       <details>
         <summary>Is Stoqly really free?</summary>
-        <div class="faq-body">Yes — the free plan is genuinely free, with no time limit and no credit card required. You can manage up to 5 storage areas and unlimited items entirely for free. Ads are shown to keep the free tier sustainable. Upgrade to Pro to remove ads and unlock cloud sync, team access, and advanced reports.</div>
+        <div class="faq-body">Yes. The free plan has no time limit and needs no card. You get 5 storage areas with 50 items each, unlimited walk-in bills, 30 customer bills a month, khata for 50 customers, cloud sync, PDF and CSV export, low-stock alerts and 3 free uses a month of most AI features. Ads keep the free plan free.</div>
       </details>
 
       <details>
-        <summary>What happens to my data if I cancel Pro?</summary>
-        <div class="faq-body">Your data stays intact. You'll lose access to Pro-only features (cloud sync, team access, PDF export) but all your items and storages remain accessible on the free plan. If you have more than 5 storage areas, you can still view them — you just won't be able to add new ones until you're back below the limit.</div>
+        <summary>What's new in Stoqly 2.0?</summary>
+        <div class="faq-body">Billing and khata. Give bills that update stock by themselves, keep a digital khata for credit customers, send payment reminders by WhatsApp or SMS, and let AI turn a bill photo, a voice note or your old credit notebook into entries. 2.0 also brings everyday-style translations in 15 languages.</div>
+      </details>
+
+      <details>
+        <summary>I already use another billing app. Do I have to switch?</summary>
+        <div class="faq-body">No. Stoqly asks once how you give bills. If you keep your current billing software, Stoqly keeps working as your stock and sales app, and your customer dues stay available. You can change this any time in Settings.</div>
+      </details>
+
+      <details>
+        <summary>Does Stoqly collect or hold my customers' payments?</summary>
+        <div class="faq-body">No. Stoqly only records what you sold and what is owed. If you add your shop's UPI ID, it is printed on bills and reminders so customers can pay you directly. Stoqly never receives, holds or moves money.</div>
+      </details>
+
+      <details>
+        <summary>What is the launch offer?</summary>
+        <div class="faq-body">New Pro subscribers in India pay ₹249/month for the first 6 months (then ₹499/month), or ₹1,999 for the first year on the yearly plan (then ₹3,999/year). The offer ends on 31 January 2027.</div>
+      </details>
+
+      <details>
+        <summary>Is there an Android version?</summary>
+        <div class="faq-body">Yes, Stoqly for Android is in beta. <a href="#android-beta">Join the beta</a> with the Gmail ID you use on the Play Store and get 1 year of Stoqly Pro free. You can sign in with the same account as on iPhone.</div>
+      </details>
+
+      <details>
+        <summary>Which languages does Stoqly support?</summary>
+        <div class="faq-body">English, Hindi, Tamil, Telugu, Kannada, Malayalam, Arabic, French, German, Spanish, Portuguese (Brazil), Russian, Indonesian, Japanese and Simplified Chinese. Change the language in the app's Settings.</div>
       </details>
 
       <details>
         <summary>Does it work offline?</summary>
-        <div class="faq-body">Yes. All your inventory data is stored locally on your device, so Stoqly works fully without a network connection. On Pro, any changes you make offline are queued and automatically synced to the cloud the next time your device is online.</div>
+        <div class="faq-body">Yes. Your data is stored on your phone, so Stoqly works without internet. Changes you make offline sync to the cloud automatically when you're back online.</div>
+      </details>
+
+      <details>
+        <summary>What happens to my data if I cancel Pro?</summary>
+        <div class="faq-body">Nothing is deleted. You go back to the free plan limits, and all your items, bills and khata stay in your account.</div>
       </details>
 
       <details>
         <summary>How do I invite team members?</summary>
-        <div class="faq-body">On the Pro plan, go to the Storages tab → tap the team icon in the top right → Invite Member. Enter their email address, choose their role (Member or Owner), and they'll receive an invite. Once accepted, they'll see and update the same live inventory as you.</div>
+        <div class="faq-body">On Pro, go to Settings → Team, invite them by email and choose a role. They sign in with that email and see the same live stock.</div>
       </details>
 
       <details>
         <summary>Can I import my existing stock list?</summary>
-        <div class="faq-body">Yes. Stoqly supports bulk import from CSV and Excel (.xlsx) files. Go to any storage area → Import → choose your file → map the columns. The importer is flexible — it can handle different column orders and will skip duplicates automatically.</div>
-      </details>
-
-      <details>
-        <summary>What barcode formats are supported?</summary>
-        <div class="faq-body">Stoqly's scanner supports EAN-8, EAN-13, UPC-E, Code 39, Code 93, Code 128, ITF-14, Data Matrix, Aztec, PDF417, and QR codes. If scanning isn't available on your device, you can always enter barcodes manually.</div>
-      </details>
-
-      <details>
-        <summary>How is my data secured?</summary>
-        <div class="faq-body">Stoqly uses Firebase Authentication and Firestore with strict per-user security rules — your data is completely isolated from other users. We never share your inventory data with third parties. You can delete your account and all associated data at any time from Settings → Profile → Delete Account.</div>
-      </details>
-
-      <details>
-        <summary>Is there a web or Android version?</summary>
-        <div class="faq-body">Currently Stoqly is iOS only (iPhone). A web dashboard and Android version are on the roadmap. If you'd like to be notified when they launch, <a href="support.html">drop us a message</a>.</div>
+        <div class="faq-body">Yes. Pro supports bulk import from CSV and Excel (.xlsx) with smart column mapping. On any plan you can also snap a supplier invoice and let AI add the stock (3 free a month).</div>
       </details>
 
       <details>
         <summary>How do subscriptions work?</summary>
-        <div class="faq-body">Pro is a monthly ($4.99/month) or annual ($39.99/year) subscription managed entirely by Apple. You can cancel anytime through iPhone Settings → Apple ID → Subscriptions — no need to contact us. You keep access until the end of the billing period.</div>
+        <div class="faq-body">Pro is a monthly (₹499) or yearly (₹3,999) subscription in India, billed through the App Store on iPhone or Google Play on Android. Stoqly has no free trial; cancel anytime from your store's subscription settings.</div>
       </details>
 
       <details>
-        <summary>I have a problem or suggestion — how do I reach you?</summary>
-        <div class="faq-body">Use the <a href="support.html">Support page</a> or email us directly. We're a small indie team and aim to respond within 24–48 hours.</div>
+        <summary>How is my data secured?</summary>
+        <div class="faq-body">Stoqly uses Firebase Authentication and Firestore with strict per-account security rules, so your data is isolated from other users. We never sell or share your business data. See our <a href="privacy.html">Privacy Policy</a>.</div>
+      </details>
+
+      <details>
+        <summary>I have a problem or suggestion. How do I reach you?</summary>
+        <div class="faq-body">Use the <a href="support.html">Support page</a>, Ask AI inside the app, or email <a href="mailto:support@vishuddhi.in">support@vishuddhi.in</a>. We aim to reply within 24–48 hours.</div>
       </details>
 
     </div>
@@ -1298,16 +1668,16 @@
 
 <!-- ── Download CTA ──────────────────────────────── -->
 <section class="cta-banner" id="download">
-  <div style="position:relative;max-width:520px;margin:0 auto;">
+  <div style="position:relative;max-width:560px;margin:0 auto;">
     <img src="stoqly-icon.png" alt="Stoqly" style="width:64px;height:64px;border-radius:16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,0.35);" />
-    <h2>Ready to take control of your stock?</h2>
-    <p>Download Stoqly free on iPhone. No credit card, no setup fee — just smarter inventory from day one.</p>
+    <h2>Ready to run your shop from your phone?</h2>
+    <p>Download Stoqly free on iPhone, or join the Android beta and get a year of Pro on us.</p>
     <div class="hero-buttons">
       <a href="https://apps.apple.com/in/app/stoqly-smart-inventory/id6763451242" class="btn-primary" target="_blank" rel="noopener">
         <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
         Download on the App Store
       </a>
-      <a href="support.html" class="btn-secondary">Get in touch</a>
+      <a href="#android-beta" class="btn-android"><svg width="18" height="18" fill="#3ddc84" viewBox="0 0 24 24" style="flex-shrink:0;"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.43 11.43 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 1.25-1.25A1.25 1.25 0 0 1 7 15.25zm10 0A1.25 1.25 0 1 1 18.25 14 1.25 1.25 0 0 1 17 15.25z"/></svg> Join Android beta</a>
     </div>
   </div>
 </section>
@@ -1319,16 +1689,18 @@
       <img src="stoqly-icon.png" alt="" style="width:24px;height:24px;border-radius:6px;" />
       Stoqly
     </div>
-    <div class="footer-sub">by <a href="/" style="color:rgba(255,255,255,0.35);">Vishuddhi</a> · Smart inventory for small businesses</div>
+    <div class="footer-sub">by <a href="/" style="color:rgba(255,255,255,0.35);">Vishuddhi</a> · Inventory, billing and khata for small businesses</div>
     <div class="footer-links">
+      <a href="#whats-new">What's new</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
+      <a href="#android-beta">Android beta</a>
       <a href="#faq">FAQ</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="/">vishuddhi.in</a>
     </div>
-    <div class="footer-copy">© 2026 Vishuddhi. All rights reserved. Stoqly is an independent iOS app.</div>
+    <div class="footer-copy">© 2026 Vishuddhi. All rights reserved. Stoqly is available on iPhone, with Android in beta.</div>
   </div>
 </footer>
 
@@ -1371,6 +1743,109 @@
   });
 })();
 </script>
+
+<script>
+/* Android beta sign-up.
+   Signups are written to Firestore (project first-own-ios-app, collection
+   androidBetaSignups, doc id = lower-cased email) through the Firestore REST API.
+   Security rules allow create-only with a strict field allowlist; nobody can
+   read, edit or delete signups from the web. Until BETA_API_KEY is set, the form
+   falls back to opening an email to support.
+   To export sign-ups: Firebase console > Firestore > androidBetaSignups. */
+(function () {
+  var BETA_API_KEY = 'AIzaSyCa0vGi5Ea2A1B1S-9WHY9F8IFyRDUgU74'; // Firebase web app "vishuddhi.in website" (public by design)
+  var PROJECT = 'first-own-ios-app';
+  var COLLECTION = 'androidBetaSignups';
+  var SUPPORT = 'support@vishuddhi.in';
+
+  var form = document.getElementById('betaForm');
+  if (!form) return;
+  var emailEl = document.getElementById('betaEmail');
+  var consentEl = document.getElementById('betaConsent');
+  var hpEl = document.getElementById('betaWebsite');
+  var btn = document.getElementById('betaSubmit');
+  var msg = document.getElementById('betaMsg');
+  var done = document.getElementById('betaDone');
+  var doneEmail = document.getElementById('betaDoneEmail');
+  var EMAIL_RE = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
+  function clean(v) { return (v || '').trim().toLowerCase(); }
+  function valid() { var e = clean(emailEl.value); return EMAIL_RE.test(e) && e.length <= 254; }
+  var submitting = false;
+  function refresh() { btn.disabled = submitting || !(consentEl.checked && emailEl.value.trim()); }
+  function show(text, kind) { msg.textContent = text; msg.className = 'beta-msg show ' + kind; }
+  function success(email) {
+    form.style.display = 'none';
+    doneEmail.textContent = email;
+    done.style.display = 'block';
+  }
+  function mailFallback(email) {
+    var body = 'Please add me to the Stoqly Android beta testers and give me 1 year of Stoqly Pro free.\n\nPlay Store Gmail: ' + email;
+    window.location.href = 'mailto:' + SUPPORT + '?subject=' + encodeURIComponent('Stoqly Android beta sign-up') + '&body=' + encodeURIComponent(body);
+  }
+
+  emailEl.addEventListener('input', function () { msg.className = 'beta-msg'; refresh(); });
+  consentEl.addEventListener('change', refresh);
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (hpEl.value) { success(clean(emailEl.value)); return; }   // bot trap
+    var email = clean(emailEl.value);
+    if (!valid()) { show('Please enter a valid email, like yourname@gmail.com.', 'err'); emailEl.focus(); return; }
+    if (!consentEl.checked) { show('Please tick the box to join the beta.', 'err'); return; }
+
+    if (!BETA_API_KEY) { mailFallback(email); return; }
+
+    if (submitting) return;
+    submitting = true;
+    emailEl.readOnly = true;
+    btn.disabled = true;
+    btn.textContent = 'Joining…';
+    var base = 'projects/' + PROJECT + '/databases/(default)/documents';
+    var payload = {
+      writes: [{
+        update: {
+          name: base + '/' + COLLECTION + '/' + email,
+          fields: {
+            email: { stringValue: email },
+            joinBeta: { booleanValue: true },
+            offer: { stringValue: 'pro_1y_android_beta' },
+            source: { stringValue: 'vishuddhi.in/stoqly' },
+            lang: { stringValue: (navigator.language || '').slice(0, 20) }
+          }
+        },
+        updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
+        currentDocument: { exists: false }
+      }]
+    };
+    fetch('https://firestore.googleapis.com/v1/' + base + ':commit?key=' + BETA_API_KEY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (r.ok) { success(email); return; }
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        var status = (j && j.error && j.error.status) || '';
+        if (status === 'FAILED_PRECONDITION' || status === 'ALREADY_EXISTS') { success(email); return; }
+        throw new Error(status || ('HTTP ' + r.status));
+      });
+    }).catch(function () {
+      submitting = false;
+      emailEl.readOnly = false;
+      btn.disabled = false;
+      btn.textContent = 'Join beta & get 1 year Pro';
+      msg.innerHTML = '';
+      show('Something went wrong. Please try again, or ', 'err');
+      var a = document.createElement('a');
+      a.href = '#'; a.textContent = 'send it by email';
+      a.addEventListener('click', function (e) { e.preventDefault(); mailFallback(email); });
+      msg.appendChild(a);
+      msg.appendChild(document.createTextNode('.'));
+    });
+  });
+})();
+</script>
+
 
 </body>
 </html>
