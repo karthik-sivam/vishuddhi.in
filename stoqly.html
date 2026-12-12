@@ -1750,9 +1750,10 @@
    androidBetaSignups, doc id = lower-cased email) through the Firestore REST API.
    Security rules allow create-only with a strict field allowlist; nobody can
    read, edit or delete signups from the web. Until BETA_API_KEY is set, the form
-   falls back to opening an email to support. */
+   falls back to opening an email to support.
+   To export sign-ups: Firebase console > Firestore > androidBetaSignups. */
 (function () {
-  var BETA_API_KEY = '';
+  var BETA_API_KEY = 'AIzaSyCa0vGi5Ea2A1B1S-9WHY9F8IFyRDUgU74'; // Firebase web app "vishuddhi.in website" (public by design)
   var PROJECT = 'first-own-ios-app';
   var COLLECTION = 'androidBetaSignups';
   var SUPPORT = 'support@vishuddhi.in';
