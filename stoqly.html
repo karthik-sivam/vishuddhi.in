@@ -1030,6 +1030,65 @@
     }
 
   </style>
+<!-- Meta pixel (dataset "vishuddhi.in website") to measure the Android beta ads.
+     Visitors in Europe (UK/EU, by time zone) are asked first; elsewhere it loads
+     directly and the privacy policy explains it. Fires PageView and Lead (beta sign-up). -->
+<script>
+(function () {
+  var PIXEL_ID = '1714869830291931';
+  var KEY = 'stoqlyAdConsent';
+  var queue = [];
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+    queue.forEach(function (a) { fbq('track', a[0], a[1]); });
+    queue = [];
+  }
+  window.stoqlyTrack = function (name, params) {
+    if (loaded && window.fbq) fbq('track', name, params || {}); else queue.push([name, params || {}]);
+  };
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var needsAsk = /^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores))\//.test(tz);
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (!needsAsk || saved === 'yes') { load(); return; }
+  if (saved === 'no') return;
+  function ask() {
+    var bar = document.createElement('div');
+    bar.className = 'consent-bar';
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-label', 'Cookie choice');
+    bar.innerHTML = '<p>We use a Meta pixel cookie to see which of our ads bring people here. Nothing is set unless you accept. <a href="privacy.html#website">Privacy</a></p>' +
+      '<div><button type="button" data-v="no">Decline</button><button type="button" data-v="yes" class="ok">Accept</button></div>';
+    bar.addEventListener('click', function (e) {
+      var v = e.target && e.target.getAttribute('data-v');
+      if (!v) return;
+      try { localStorage.setItem(KEY, v); } catch (err) {}
+      bar.remove();
+      if (v === 'yes') load();
+    });
+    document.body.appendChild(bar);
+  }
+  if (document.body) ask(); else document.addEventListener('DOMContentLoaded', ask);
+})();
+</script>
+<style>
+  .consent-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 1000; max-width: 560px; margin: 0 auto;
+    background: #111; color: #fff; border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center;
+    flex-wrap: wrap; font-size: 13.5px; line-height: 1.45; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+  .consent-bar p { flex: 1 1 260px; margin: 0; }
+  .consent-bar a { color: #9ecbff; }
+  .consent-bar button { border: 1px solid #555; background: transparent; color: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; cursor: pointer; margin-left: 6px; }
+  .consent-bar button.ok { background: #fff; color: #111; border-color: #fff; }
+</style>
 </head>
 <body>
 
@@ -1401,13 +1460,13 @@
   <div class="beta-inner">
     <div>
       <div class="section-tag">Stoqly for Android · Beta</div>
-      <h2 class="section-title">Join the Android beta and get 1 year of Pro free</h2>
-      <p class="section-sub">Stoqly is coming to Android. Be one of our first testers, help us polish it before launch, and get a full year of Stoqly Pro on us.</p>
+      <h2 class="section-title">Join the Android beta: the first 500 testers get 1 year of Pro free</h2>
+      <p class="section-sub">Stoqly is coming to Android. Be one of our first testers, help us polish it before launch, and get a full year of Stoqly Pro on us. The free year is for the first 500 testers who use the beta for 14 days and send us feedback.</p>
       <ul class="beta-perks">
         <li>Early access from the Google Play Store</li>
-        <li>1 year of Stoqly Pro, free</li>
+        <li>1 year of Stoqly Pro free for the first 500 testers</li>
         <li>Same account and data as the iPhone app</li>
-        <li>Your feedback shapes the launch</li>
+        <li>Use it for 14 days, send feedback, get your free year</li>
       </ul>
     </div>
 
@@ -1427,19 +1486,19 @@
 
         <label class="beta-check" for="betaConsent">
           <input type="checkbox" id="betaConsent" name="joinBeta" required />
-          <span>Yes, add me to the Stoqly Android beta testers and give me 1 year of Stoqly Pro free.</span>
+          <span>Yes, add me to the Stoqly Android beta testers. I understand the free year of Pro is for the first 500 testers who use the beta for 14 days and send feedback.</span>
         </label>
 
-        <button type="submit" class="beta-submit" id="betaSubmit" disabled>Join beta &amp; get 1 year Pro</button>
+        <button type="submit" class="beta-submit" id="betaSubmit" disabled>Join the Android beta</button>
         <div class="beta-msg" id="betaMsg" role="status" aria-live="polite"></div>
 
-        <p class="beta-fine">We only use this email to add you to the Google Play test and to contact you about the beta. Pro is free for 12 months from when it's turned on for your account. See our <a href="privacy.html">Privacy Policy</a>.</p>
+        <p class="beta-fine">We only use this email to add you to the Google Play test and to contact you about the beta. Pro is free for 12 months from when it's turned on for your account, after 14 days in the beta and your feedback. Limited to the first 500 testers. See our <a href="privacy.html">Privacy Policy</a>.</p>
       </form>
 
       <div class="beta-done" id="betaDone">
         <div class="big">🎉</div>
         <h3>You're on the list!</h3>
-        <p>We'll add <strong id="betaDoneEmail"></strong> to the Stoqly Android testers and email you the Play Store link soon.</p>
+        <p>We'll add <strong id="betaDoneEmail"></strong> to the Stoqly Android testers and email you the Play Store link soon. Use the beta for 14 days and send us your feedback to get your free year of Pro.</p>
       </div>
     </div>
   </div>
@@ -1619,7 +1678,7 @@
 
       <details>
         <summary>Is there an Android version?</summary>
-        <div class="faq-body">Yes, Stoqly for Android is in beta. <a href="#android-beta">Join the beta</a> with the Gmail ID you use on the Play Store and get 1 year of Stoqly Pro free. You can sign in with the same account as on iPhone.</div>
+        <div class="faq-body">Yes, Stoqly for Android is in beta. <a href="#android-beta">Join the beta</a> with the Gmail ID you use on the Play Store and the first 500 testers who use it for 14 days and send feedback get 1 year of Stoqly Pro free. You can sign in with the same account as on iPhone.</div>
       </details>
 
       <details>
@@ -1769,6 +1828,23 @@
   var doneEmail = document.getElementById('betaDoneEmail');
   var EMAIL_RE = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
 
+  // Ad attribution: utm_* tags from the ad link, kept for this visit.
+  // Stored in the existing 'source' field (string, max 60 chars per the rule).
+  function betaSource() {
+    var tag = '';
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var parts = ['utm_source', 'utm_campaign', 'utm_content'].map(function (k) { return (q.get(k) || '').replace(/[^a-z0-9_.-]/gi, '').slice(0, 20); });
+      if (parts.join('')) { tag = parts.join('|'); sessionStorage.setItem('stoqlyBetaSrc', tag); }
+      else { tag = sessionStorage.getItem('stoqlyBetaSrc') || ''; }
+    } catch (e) {}
+    return ('stoqly' + (tag ? '|' + tag : '')).slice(0, 60);
+  }
+  function trackLead() {
+    if (window.stoqlyTrack) window.stoqlyTrack('Lead', { content_name: 'android_beta', content_category: betaSource() });
+  }
+  betaSource(); // remember the tag even if the visitor scrolls around first
+
   function clean(v) { return (v || '').trim().toLowerCase(); }
   function valid() { var e = clean(emailEl.value); return EMAIL_RE.test(e) && e.length <= 254; }
   var submitting = false;
@@ -1780,7 +1856,7 @@
     done.style.display = 'block';
   }
   function mailFallback(email) {
-    var body = 'Please add me to the Stoqly Android beta testers and give me 1 year of Stoqly Pro free.\n\nPlay Store Gmail: ' + email;
+    var body = 'Please add me to the Stoqly Android beta testers (first 500 testers: 1 year of Stoqly Pro free after 14 days and feedback).\n\nPlay Store Gmail: ' + email;
     window.location.href = 'mailto:' + SUPPORT + '?subject=' + encodeURIComponent('Stoqly Android beta sign-up') + '&body=' + encodeURIComponent(body);
   }
 
@@ -1809,8 +1885,8 @@
           fields: {
             email: { stringValue: email },
             joinBeta: { booleanValue: true },
-            offer: { stringValue: 'pro_1y_android_beta' },
-            source: { stringValue: 'vishuddhi.in/stoqly' },
+            offer: { stringValue: 'pro_1y_first500_14d_feedback' },
+            source: { stringValue: betaSource() },
             lang: { stringValue: (navigator.language || '').slice(0, 20) }
           }
         },
@@ -1823,7 +1899,7 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function (r) {
-      if (r.ok) { success(email); return; }
+      if (r.ok) { success(email); trackLead(); return; }
       return r.json().catch(function () { return {}; }).then(function (j) {
         var status = (j && j.error && j.error.status) || '';
         if (status === 'FAILED_PRECONDITION' || status === 'ALREADY_EXISTS') { success(email); return; }
@@ -1833,7 +1909,7 @@
       submitting = false;
       emailEl.readOnly = false;
       btn.disabled = false;
-      btn.textContent = 'Join beta & get 1 year Pro';
+      btn.textContent = 'Join the Android beta';
       msg.innerHTML = '';
       show('Something went wrong. Please try again, or ', 'err');
       var a = document.createElement('a');
