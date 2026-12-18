@@ -955,6 +955,28 @@
       background: #fff;
     }
     .beta-card .hint { font-size: 12px; color: var(--secondary); margin-top: 6px; }
+    .beta-card label.field-label .opt { font-weight: 500; color: var(--secondary); }
+    .beta-wa-label { margin-top: 18px; }
+    .beta-wa-row { display: flex; gap: 8px; }
+    .beta-card .beta-wa-row input {
+      font: inherit;
+      font-size: 16px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fafafa;
+      outline: none;
+      min-width: 0;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .beta-card .beta-wa-row input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-dim);
+      background: #fff;
+    }
+    .beta-card .beta-wa-row #betaWaCode { width: 84px; flex: 0 0 84px; text-align: center; }
+    .beta-card .beta-wa-row #betaWaNum { flex: 1 1 auto; width: 100%; }
+    .beta-wa-check { margin: 10px 0 0; }
     .beta-check {
       display: flex;
       gap: 10px;
@@ -1479,6 +1501,17 @@
         <input type="email" id="betaEmail" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="yourname@gmail.com" required />
         <div class="hint">Use the Google account signed in to Play Store on your Android phone.</div>
 
+        <label class="field-label beta-wa-label" for="betaWaNum">WhatsApp number <span class="opt">(optional)</span></label>
+        <div class="beta-wa-row">
+          <input type="text" id="betaWaCode" name="waCode" inputmode="tel" autocomplete="tel-country-code" value="+91" maxlength="5" aria-label="Country code" />
+          <input type="tel" id="betaWaNum" name="waNumber" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" maxlength="20" />
+        </div>
+        <div class="hint">We'll send your Play Store test link here too, so you don't miss it.</div>
+        <label class="beta-check beta-wa-check" for="betaWaOk">
+          <input type="checkbox" id="betaWaOk" name="whatsappOk" />
+          <span>OK to message me on WhatsApp about the beta.</span>
+        </label>
+
         <div class="hp-field" aria-hidden="true">
           <label for="betaWebsite">Do not fill this in</label>
           <input type="text" id="betaWebsite" name="b_hp_7q2" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore />
@@ -1492,13 +1525,13 @@
         <button type="submit" class="beta-submit" id="betaSubmit" disabled>Join the Android beta</button>
         <div class="beta-msg" id="betaMsg" role="status" aria-live="polite"></div>
 
-        <p class="beta-fine">We only use this email to add you to the Google Play test and to contact you about the beta. Pro is free for 12 months from when it's turned on for your account, after 14 days in the beta and your feedback. Limited to the first 500 testers. See our <a href="privacy.html">Privacy Policy</a>.</p>
+        <p class="beta-fine">We only use your email (and WhatsApp number, if you give it) to add you to the Google Play test and to contact you about the beta. Pro is free for 12 months from when it's turned on for your account, after 14 days in the beta and your feedback. Limited to the first 500 testers. See our <a href="privacy.html">Privacy Policy</a>.</p>
       </form>
 
       <div class="beta-done" id="betaDone">
         <div class="big">🎉</div>
         <h3>You're on the list!</h3>
-        <p>We'll add <strong id="betaDoneEmail"></strong> to the Stoqly Android testers and email you the Play Store link soon. Use the beta for 14 days and send us your feedback to get your free year of Pro.</p>
+        <p>We'll add <strong id="betaDoneEmail"></strong> to the Stoqly Android testers and send you the Play Store link soon<span id="betaDoneWa"></span>. Use the beta for 14 days and send us your feedback to get your free year of Pro.</p>
       </div>
     </div>
   </div>
@@ -1827,6 +1860,32 @@
   var done = document.getElementById('betaDone');
   var doneEmail = document.getElementById('betaDoneEmail');
   var EMAIL_RE = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+  var waCodeEl = document.getElementById('betaWaCode');
+  var waNumEl = document.getElementById('betaWaNum');
+  var waOkEl = document.getElementById('betaWaOk');
+
+  // Default the country code from the browser region (most sign-ups are India).
+  (function () {
+    var region = ((navigator.language || '').split('-')[1] || '').toUpperCase();
+    var codes = { US: '+1', CA: '+1', GB: '+44', IE: '+353', AU: '+61', NZ: '+64', AE: '+971', SA: '+966',
+      QA: '+974', OM: '+968', KW: '+965', BH: '+973', SG: '+65', MY: '+60', LK: '+94', NP: '+977',
+      BD: '+880', PK: '+92', ID: '+62', NG: '+234', KE: '+254', ZA: '+27', FR: '+33', DE: '+49' };
+    if (codes[region]) waCodeEl.value = codes[region];
+  })();
+
+  // Returns '' (no number), null (invalid) or an E.164 string like +919876543210.
+  function waNumber() {
+    var num = (waNumEl.value || '').replace(/[\s().-]/g, '');
+    if (!num) return '';
+    var code = (waCodeEl.value || '').replace(/[^0-9]/g, '');
+    if (num.charAt(0) === '+') { code = ''; num = num.slice(1); }      // full number typed in the box
+    else if (num.slice(0, 2) === '00') { code = ''; num = num.slice(2); }
+    if (!/^[0-9]+$/.test(num)) return null;
+    if (code) num = num.replace(/^0+/, '');                               // drop trunk 0 (e.g. 098765...)
+    if (code === '91' && !/^[6-9][0-9]{9}$/.test(num)) return null;
+    var full = code + num;
+    return /^[1-9][0-9]{7,14}$/.test(full) ? '+' + full : null;
+  }
 
   // Ad attribution: utm_* tags from the ad link, kept for this visit.
   // Stored in the existing 'source' field (string, max 60 chars per the rule).
@@ -1853,15 +1912,21 @@
   function success(email) {
     form.style.display = 'none';
     doneEmail.textContent = email;
+    var w = waNumber();
+    document.getElementById('betaDoneWa').textContent = (w && waOkEl.checked) ? ' by email and WhatsApp' : ' by email';
     done.style.display = 'block';
   }
   function mailFallback(email) {
     var body = 'Please add me to the Stoqly Android beta testers (first 500 testers: 1 year of Stoqly Pro free after 14 days and feedback).\n\nPlay Store Gmail: ' + email;
+    var wa = waNumber();
+    if (wa && waOkEl.checked) body += '\nWhatsApp (OK to message me about the beta): ' + wa;
     window.location.href = 'mailto:' + SUPPORT + '?subject=' + encodeURIComponent('Stoqly Android beta sign-up') + '&body=' + encodeURIComponent(body);
   }
 
   emailEl.addEventListener('input', function () { msg.className = 'beta-msg'; refresh(); });
   consentEl.addEventListener('change', refresh);
+  waNumEl.addEventListener('input', function () { msg.className = 'beta-msg'; });
+  waCodeEl.addEventListener('input', function () { msg.className = 'beta-msg'; });
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -1869,26 +1934,31 @@
     var email = clean(emailEl.value);
     if (!valid()) { show('Please enter a valid email, like yourname@gmail.com.', 'err'); emailEl.focus(); return; }
     if (!consentEl.checked) { show('Please tick the box to join the beta.', 'err'); return; }
+    var wa = waNumber();
+    if (wa === null) { show('Please check your WhatsApp number and country code, or leave it empty.', 'err'); waNumEl.focus(); return; }
+    if (wa && !waOkEl.checked) { show('Tick "OK to message me on WhatsApp", or leave the number empty.', 'err'); return; }
 
     if (!BETA_API_KEY) { mailFallback(email); return; }
 
     if (submitting) return;
     submitting = true;
-    emailEl.readOnly = true;
+    emailEl.readOnly = true; waNumEl.readOnly = true; waCodeEl.readOnly = true;
     btn.disabled = true;
     btn.textContent = 'Joining…';
     var base = 'projects/' + PROJECT + '/databases/(default)/documents';
+    var fields = {
+      email: { stringValue: email },
+      joinBeta: { booleanValue: true },
+      offer: { stringValue: 'pro_1y_first500_14d_feedback' },
+      source: { stringValue: betaSource() },
+      lang: { stringValue: (navigator.language || '').slice(0, 20) }
+    };
+    if (wa) { fields.whatsapp = { stringValue: wa }; fields.whatsappOk = { booleanValue: true }; }
     var payload = {
       writes: [{
         update: {
           name: base + '/' + COLLECTION + '/' + email,
-          fields: {
-            email: { stringValue: email },
-            joinBeta: { booleanValue: true },
-            offer: { stringValue: 'pro_1y_first500_14d_feedback' },
-            source: { stringValue: betaSource() },
-            lang: { stringValue: (navigator.language || '').slice(0, 20) }
-          }
+          fields: fields
         },
         updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
         currentDocument: { exists: false }
@@ -1907,7 +1977,7 @@
       });
     }).catch(function () {
       submitting = false;
-      emailEl.readOnly = false;
+      emailEl.readOnly = false; waNumEl.readOnly = false; waCodeEl.readOnly = false;
       btn.disabled = false;
       btn.textContent = 'Join the Android beta';
       msg.innerHTML = '';
